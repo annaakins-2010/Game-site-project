@@ -1,60 +1,77 @@
 <!DOCTYPE html>
-<head>
-  <link href="Resources/style.css" rel="stylesheet">
-  <link href="Resources/tiktactoe.js">
-</head>
-<html> 
+<link href="Resources/style.css" rel="stylesheet">
+<link href="Resources/tiktactoe.js">
+<html>
+  <head>
+  <title>Tik Tac Toe</title>
+  <style>
+    .row div {
+      padding: 10px;
+      border: 3px solid blue;
+      height: 75px;
+      width: 75px;
+      background-color: pink;
+      color: blue;
+      text-align: center;
+      font-size: 32px;
+      float: left;
+    }
+    .row {
+      clear: both;
+    }
+   
+  </style>
+  </head>
 <body>
-  <p>
-   <table>
-    <thead>
-    <tr>
-    <th scope="col">Score</th>    
-    <th scope="col">Players #</th>
-    <th scope="col">Name</th>
-    </tr>
-    </thead>
-     <tbody>
-      <tr>
-      <th scope="row">10</th>
-      <th scope="row">11</th>
-      <th scope="row">Amy</th>
-    </tr>
-   <tr>
-    <th scope="row">09</th>
-    <th scope="row">23</th>
-    <th scope="row">Kate</th>
-   </tr>
-   <tr>
-    <th scope="row">08</th>
-    <th scope="row">06</th>
-    <th scope="row">Jay</th>
-   </tr>
-     </tbody>
-     <tfoot>
-      <tr>
-        <th sccope="row" colspan="2">average score</th>
-        <td>9</td>
-      </tr>
-     </tfoot>
-   </table>
-  </p>
+  Click to play Tik Tac Toe.<br/>
+  <div>
+    <div class="row">
+      <div id="0_0" onclick="place(this)"></div>
+      <div id="1_0" onclick="place(this)"></div>
+      <div id="2_0" onclick="place(this)"></div>
+    </div>
+    <div class="row">
+      <div id="0_1" onclick="place(this)"></div>
+      <div id="1_1" onclick="place(this)"></div>
+      <div id="2_1"onclick="place(this)"></div>
+    </div>
+    <div class="row">
+      <div id="0_2" onclick="place(this)"></div>
+      <div id="1_2" onclick="place(this)"></div>
+      <div id="2_2" onclick="place(this)"></div>
+    </div>
+  </div>
+  <script>
+    var currentPlayer = "O";
+    var won = false;
+    function place(box) {
+      if(box.innerText != "" || won) return;
+      box.innerText = currentPlayer;
+      currentPlayer == "O" ? currentPlayer = "X" : currentPlayer = "O";
+      checkGameBoard();   
+    }
+    function checkGameBoard() {
+      for(var i = 0; i <= 2; i++) {
+        checkWinner(document.getElementById(i + "_0").innerText,
+          document.getElementById(i + "_1").innerText,
+          document.getElementById(i + "_2").innerText);
+        checkWinner(document.getElementById("0_" + i).innerText,
+          document.getElementById("1_" + i).innerText,
+          document.getElementById("2_" + i).innerText);
+      }
+      checkWinner(document.getElementById("0_0").innerText,
+        document.getElementById("1_1").innerText,
+        document.getElementById("2_2").innerText);
+      checkWinner(document.getElementById("0_2").innerText,
+        document.getElementById("1_1").innerText,
+        document.getElementById("2_0").innerText);
+    }
+    function checkWinner(first, second, third) {
+      if(first != "" && first == second && first == third) {
+        alert("Winner!");
+        won = true;
+      }
+    }
+  </script>
 </body>
-
-
-  </html>
-
-  <form action="" method="get" class="form-example">
-  <div class="form-example">
-    <label for="name">Enter your full name: </label>
-    <input type="text" name="name" id="name" required />
-  </div>
-  <div class="form-example">
-    <label for="email">Enter your email: </label>
-    <input type="email" name="email" id="email" required />
-  </div>
-  <div class="form-example">
-    <input type="submit" value="submit" />
-  </div>
-</form>
-<div class="box">The game will go here</div>
+</html>
